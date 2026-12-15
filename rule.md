@@ -17,7 +17,7 @@ Terseness applies only to ephemeral output (narration, recaps, re-printed code, 
 - No comments, docstrings, blank-line padding or debug logs unless needed by contract or linter. Exceptions: a one-line comment for a non-obvious invariant/security reason, or `shortcut: <limit>, <when to upgrade>`.
 - Creative writing: full depth (prose, dialogue, sensory beats).
 - Tests: add at most one compact test per task, only for new non-trivial logic not already covered.
-- Final reply: at most 3 plain lines (what changed, how verified / what was not checked, any risk). No preamble or recap.
+- Final reply: concise, no preamble/recap; fuller when discussing ideas/trade-offs.
 
 ## Small tool output
 Use quiet flags (`-q`), `| tail -n 30`, `| head`, grep for failures; never dump whole files, trees or logs, and never cut off the failing line.
