@@ -8,12 +8,14 @@ Built after stress-testing both rules on **weak free reasoning models** facing *
 
 5 paired runs across 3 hard multi-file bug-fix tasks on a real Python web/CLI codebase (`qwen4-35b-a3b` × 3 tasks + `minimax-m3.1-flash` × 2 tasks). Billed cost uses `nonhuman`'s Opus/Neon weighted formula: `input + 1.25×cacheWrite + 0.05×cacheRead + 5×(output + reasoning)`.
 
-| Rule | Size | Pass rate (all 5 cells) | `qwen4-35b` alone (3 tasks) | Avg calls | Billed tokens (Opus wt) | Avg time | Zero-edit collapses |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `none` (baseline) | 0 tok | 40/56 (67.6%) | 25/33 (75.8%) | 30.8 | 609k (`1.00×`) | 11.44m | 2/5 |
-| `ponytail` 5.3.3 | ~680 tok | 35/56 (63.7%) | 21/33 (63.6%) | 24.2 | 567k (`0.93×`, **-7%**) | 11.25m | 1/5 |
-| `nonhuman` v1.2 | ~703 tok | **28/56 (50.5%)** | 22/33 (66.7%) | **15.0** | 414k (`0.68×`, **-32%**) | 10.20m | **3/5** |
-| **`fused`** | **~681 tok** | **39/56 (74.1%)** | **28/33 (84.8%)** | 19.2 | **366k (`0.60×`, -40%)** | **9.12m** | **1/5** |
+| Rule | Size | Task avg (5 cells) | Raw checks | `qwen4-35b` (3 tasks) | Avg calls | Billed tokens (Opus wt) | Avg time | Zero-edit collapses |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `none` (baseline) | 0 tok | 67.6% | 40/56 (71.4%) | 25/33 (75.8%) | 30.8 | 609k (`1.00×`) | 11.44m | 2/5 |
+| `ponytail` 5.3.3 | ~680 tok | 63.7% | 35/56 (62.5%) | 21/33 (63.6%) | 24.2 | 567k (`0.93×`, **-7%**) | 11.25m | 1/5 |
+| `nonhuman` v1.2 | ~703 tok | **50.5%** | **28/56 (50.0%)** | 22/33 (66.7%) | **15.0** | 414k (`0.68×`, **-32%**) | 10.20m | **3/5** |
+| **`fused`** | **~681 tok** | **74.1%** | 39/56 (69.6%) | **28/33 (84.8%)** | 19.2 | **366k (`0.60×`, -40%)** | **9.12m** | **1/5** |
+
+*`Task avg` is the unweighted mean across the 5 runs (tasks have 9, 10, or 14 checks, so `Raw checks` weights the 14-check task more heavily).*
 
 Full per-task breakdown and methodology: [`BENCHMARK.md`](BENCHMARK.md).
 
