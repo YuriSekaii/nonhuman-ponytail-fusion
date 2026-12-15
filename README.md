@@ -1,4 +1,4 @@
-# nonhuman + ponytail (fused)
+# nonhuman-ponytail-fusion
 
 A single **~680-token** global coding rule ([`rule.md`](rule.md)) that combines the strongest parts of [`nagisanzenin/nonhuman`](https://github.com/nagisanzenin/nonhuman) and [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) — with **zero plugins, zero hooks, and zero slash-command overhead**.
 
@@ -36,16 +36,16 @@ Full per-task breakdown and methodology: [`BENCHMARK.md`](BENCHMARK.md).
 
 ### Windows (Claude Code + Antigravity)
 ```powershell
-git clone https://github.com/YuriSekaii/nonhuman-ponytail.git
-cd nonhuman-ponytail
+git clone https://github.com/YuriSekaii/nonhuman-ponytail-fusion.git
+cd nonhuman-ponytail-fusion
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 *(Copies `rule.md` to `%USERPROFILE%\.claude\CLAUDE.md` and `%USERPROFILE%\.gemini\AGENTS.md`, backing up any different existing file to `.bak`.)*
 
 ### macOS / Linux (Claude Code + Antigravity)
 ```bash
-git clone https://github.com/YuriSekaii/nonhuman-ponytail.git
-cd nonhuman-ponytail
+git clone https://github.com/YuriSekaii/nonhuman-ponytail-fusion.git
+cd nonhuman-ponytail-fusion
 sh ./install.sh
 ```
 *(Or manually copy [`rule.md`](rule.md) to `~/.claude/CLAUDE.md` and/or `~/.gemini/AGENTS.md`.)*
