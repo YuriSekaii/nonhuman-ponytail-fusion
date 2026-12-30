@@ -65,7 +65,7 @@ Paste or copy [`rule.md`](rule.md) into your tool's global instructions / `AGENT
 
 ## Credits & License
 
-MIT License — see [`LICENSE`](LICENSE).
+All Rights Reserved (Evaluation & Personal Non-Commercial Use Only; No AI Training) — see [`LICENSE`](LICENSE).
 
 Built directly on the work and ideas of:
 - [`nagisanzenin/nonhuman`](https://github.com/nagisanzenin/nonhuman) (MIT, Quan Duong)
